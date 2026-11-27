@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c1f1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tetris">
+<title>Tetris</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-palett="gameboy">
+<main class="konsol">
+
+  <header class="topp">
+    <h1 class="titel">TETRIS</h1>
+    <button class="liten-knapp" id="paus-knapp" aria-label="Paus">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"></rect><rect x="9.5" y="2" width="3.5" height="12"></rect></svg>
+    </button>
+  </header>
+
+  <section class="ram">
+    <div class="lcd" id="lcd">
+      <canvas id="plan" class="plan" aria-label="Spelplan" role="img"></canvas>
+      <div class="sida" aria-live="off">
+        <div class="falt"><span class="etikett">TOP</span><span class="varde" id="v-top">000000</span></div>
+        <div class="falt"><span class="etikett">SCORE</span><span class="varde" id="v-poang">000000</span></div>
+        <div class="falt"><span class="etikett">LINES</span><span class="varde" id="v-rader">000</span></div>
+        <div class="falt"><span class="etikett">LEVEL</span><span class="varde" id="v-niva">00</span></div>
+        <div class="falt"><span class="etikett">NEXT</span><div class="nasta-ram"><canvas id="nasta" class="nasta" aria-hidden="true"></canvas></div></div>
+      </div>
+
+      <div class="skikt" id="skikt-start">
+        <div class="dekor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="logga">TETRIS</div>
+        <div class="blink">TRYCK START</div>
+        <div class="block">
+          <div class="etikett">VÄLJ NIVÅ</div>
+          <div class="nivaer" id="nivaer"></div>
+        </div>
+        <div class="block topplista">
+          <div class="etikett">TOPPLISTA</div>
+          <ol id="topplista"></ol>
+        </div>
+      </div>
+
+      <div class="skikt" id="skikt-paus" hidden>
+        <div class="logga liten">PAUS</div>
+        <div class="blink">TRYCK START</div>
+      </div>
+
+      <div class="skikt" id="skikt-slut" hidden>
+        <div class="logga liten">GAME OVER</div>
+        <div class="falt mitt"><span class="etikett">SCORE</span><span class="varde stor" id="slut-poang">0</span></div>
+        <form class="namn" id="namn-form" hidden>
+          <label for="namn">NYTT REKORD!<br>DITT NAMN</label>
+          <input id="namn" name="namn" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          <button type="submit" class="lcd-knapp">OK</button>
+        </form>
+        <button class="lcd-knapp" id="till-start">FORTSÄTT</button>
+      </div>
+    </div>
+    <div class="ramtext">DOT MATRIX · STEREO SOUND</div>
+  </section>
+
+  <section class="kontroller">
+    <div class="kors">
+      <span></span>
+      <button class="pil upp" data-tangent="upp" aria-label="Släpp direkt"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2 L11 9 H1 Z"></path></svg></button>
+      <span></span>
+      <button class="pil vanster" data-tangent="vanster" aria-label="Vänster"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6 L9 1 V11 Z"></path></svg></button>
+      <span class="mitt-kors"></span>
+      <button class="pil hoger" data-tangent="hoger" aria-label="Höger"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6 L3 1 V11 Z"></path></svg></button>
+      <span></span>
+      <button class="pil ner" data-tangent="ner" aria-label="Ner"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10 L11 3 H1 Z"></path></svg></button>
+      <span></span>
+    </div>
+    <div class="ab">
+      <div class="ab-knapp b"><button class="rund" data-tangent="b" aria-label="B – rotera vänster"></button><span>B</span></div>
+      <div class="ab-knapp a"><button class="rund" data-tangent="a" aria-label="A – rotera höger"></button><span>A</span></div>
+    </div>
+  </section>
+
+  <section class="meny">
+    <div class="meny-knapp"><button class="avlang" data-tangent="select" aria-label="Select – byt färger"></button><span>SELECT</span></div>
+    <div class="meny-knapp"><button class="avlang" data-tangent="start" aria-label="Start"></button><span>START</span></div>
+  </section>
+
+</main>
+<script src="tetris.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+name: Testa och publicera
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    outputs:
+      tester: ${{ steps.test.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit chromium
+      - name: Kör tester
+        id: test
+        continue-on-error: true
+        run: npx playwright test
+        env:
+          CI: true
+      - name: Sammanfattning
+        if: always()
+        run: |
+          echo "## Tester: ${{ steps.test.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Rapport: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/rapport/" >> "$GITHUB_STEP_SUMMARY"
+      - name: Bygg sajten
+        run: |
+          mkdir -p _site
+          cp index.html styles.css tetris.js app.js sw.js manifest.webmanifest _site/
+          cp -r icons fonts _site/
+          if [ -d playwright-report ]; then cp -r playwright-report _site/rapport; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicera:
+    needs: bygg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Röd commit om tester föll
+        if: needs.bygg.outputs.tester != 'success'
+        run: |
+          echo "Tester föll – se rapporten under /rapport/"
+          exit 1
