@@ -183,7 +183,20 @@
     stal: () => blip('puls12', 1760, 0.04, 0.2),
     miss: () => arp(['E5', 'C5', 'A4', 'F4'], 0.09),
     klar: () => arp(['C5', 'E5', 'G5', 'C6', 'G5', 'C6', 'E6'], 0.08, 'puls25'),
-    bonus: () => arp(['A5', 'C#6', 'E6', 'A6'], 0.04)
+    bonus: () => arp(['A5', 'C#6', 'E6', 'A6'], 0.04),
+    skott: () => {
+      const t = ctx.currentTime;
+      const o = ton(sfxVolym, 'puls25', 1400, t, 0.06, 0.12, 'kort');
+      o.frequency.exponentialRampToValueAtTime(500, t + 0.06);
+    },
+    pang: () => ton(sfxVolym, 'brus', 0, ctx.currentTime, 0.18, 0.4, 'kort'),
+    bomb: () => {
+      const t = ctx.currentTime;
+      ton(sfxVolym, 'brus', 0, t, 0.6, 0.55, 'kort');
+      const o = ton(sfxVolym, 'triangel', 220, t, 0.5, 0.5, 'kort');
+      o.frequency.exponentialRampToValueAtTime(40, t + 0.5);
+    },
+    varning: () => arp(['A5', 'E5', 'A5', 'E5', 'A5', 'E5'], 0.14, 'puls50', 0.3)
   };
 
   function sfx(namn) {

@@ -1,6 +1,6 @@
 # Pixelboy
 
-Egen fickkonsol i Game Boy-stil som PWA för iPhone, med kassetterna Tetris och Tegelkross. Egen chipmusik.
+Egen fickkonsol i Game Boy-stil som PWA för iPhone, med kassetterna Tetris, Tegelkross och Stjärnjakt. Egen chipmusik.
 
 **Spela:** https://dennishoglund.github.io/tetris/
 **Testrapport:** https://dennishoglund.github.io/tetris/rapport/
@@ -10,7 +10,7 @@ Egen fickkonsol i Game Boy-stil som PWA för iPhone, med kassetterna Tetris och 
 
 - Styrkorset och A/B styr. START pausar. SELECT byter färger.
 - Ljudknappen uppe till höger stänger av ljudet.
-- I Tegelkross kan du också dra med fingret på skärmen.
+- I Tegelkross och Stjärnjakt kan du också dra med fingret på skärmen.
 
 ## Lokalt
 ```
@@ -23,7 +23,7 @@ npm test         # Playwright, iPhone 14 + Pixel 7
 - `index.html`, `styles.css` – konsolen
 - `konsol.js` – skal, meny, paus, kassettgränssnitt
 - `ljud.js`, `musik.js` – ljudchip och melodier
-- `kassetter/tetris/`, `kassetter/tegelkross/` – spelen (`motor.js` + `kassett.js`)
+- `kassetter/tetris/`, `kassetter/tegelkross/`, `kassetter/stjarnjakt/` – spelen (`motor.js` + `kassett.js`)
 - `sw.js`, `manifest.webmanifest`, `icons/` – PWA
 - `tests/` – Playwright-tester
 - `SPEC.md` – spec och beslut

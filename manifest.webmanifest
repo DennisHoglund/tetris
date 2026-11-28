@@ -1,7 +1,7 @@
 {
   "name": "Pixelboy",
   "short_name": "Pixelboy",
-  "description": "Fickkonsol med Tetris och Tegelkross",
+  "description": "Fickkonsol med Tetris, Tegelkross och Stjärnjakt",
   "lang": "sv",
   "start_url": "./",
   "scope": "./",

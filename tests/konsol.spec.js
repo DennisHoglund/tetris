@@ -19,7 +19,7 @@ test.describe('Konsol', () => {
 
   test('menyn listar kassetterna och pilarna väljer', async ({ sida }) => {
     await sida.evaluate(() => Pixelboy.test.hoppaUppstart());
-    expect(await sida.evaluate(() => Pixelboy.test.kassetter())).toEqual(['tetris', 'tegelkross']);
+    expect(await sida.evaluate(() => Pixelboy.test.kassetter())).toEqual(['tetris', 'tegelkross', 'stjarnjakt']);
     await tryck(sida, 'ner');
     expect(await sida.evaluate(() => Pixelboy.test.vald())).toBe(1);
     await tryck(sida, 'a');

@@ -29,8 +29,8 @@ LCD-paletter (SELECT byter, sparas): GRÖN `#9bbc0f/#8bac0f/#306230/#0f380f`, GR
 Mörk konsol `#1c1f1a`, röda A/B, röd POWER-lampa. Ljudknapp och pausknapp uppe till höger.
 
 ## Ljud
-Egna melodier: meny (C-dur, lugn), Tetris (a-moll, snabb), Tegelkross (D-dur). Ingen Korobeiniki och inget ryskt.
-Effekter för flytt, rotation, landning, rader, nivå, game over, studs, stenar, bonus, paus. Ljud av/på sparas.
+Egna melodier: meny (C-dur, lugn), Tetris (a-moll, snabb), Tegelkross (D-dur), Stjärnjakt (e-moll, drivande). Ingen Korobeiniki och inget ryskt.
+Effekter för flytt, rotation, landning, rader, nivå, game over, studs, stenar, bonus, paus, skott, explosion, bomb och bossvarning. Ljud av/på sparas.
 
 ## Tetris (regler som NES)
 - Plan 10×20, NES-startlägen och NES-slump. Rotation utan väggsparkar.
@@ -46,6 +46,15 @@ Effekter för flytt, rotation, landning, rader, nivå, game over, studs, stenar,
 - Studsvinkel beror på var bollen träffar paddeln. Tre liv.
 - Bonusar (12 % per sten): L = längre paddel, S = långsammare boll, + = extra liv.
 
+## Stjärnjakt (egen rymdskjutare)
+- Värld 180×260. Skeppet rör sig i nedre halvan, åt alla håll.
+- Egna fiender: spindel (50 p, dyker från våg 3), diamant (80 p, dyker), ring (100 p, två träffar, siktar och skjuter). Dykande fiende ger dubbla poäng.
+- Vågor: 2–4 rader med sex fiender som flyger in och gungar i formation. Rensad våg +100 × våg.
+- Var femte våg: moderskepp med hälsomätare (30 hp, +10 per varv), skjuter solfjäder och siktade skott. 1000 p × varv och ett extra liv.
+- Kontroller: pilar styr, håll A för att skjuta, B = bomb (rensar skott, skadar alla). Dra med fingret: skeppet följer en bit ovanför fingret och skjuter automatiskt.
+- Tre liv, två bomber (max 3). Träff ger 2,5 s skydd och tar bort dubbelskott.
+- Bonusar (9 % per fiende): D = dubbelskott, B = bomb, + = liv.
+
 ## Lagring (localStorage)
 - `pixelboy.palett`, `pixelboy.ljud`, `pixelboy.vald`, `pixelboy.namn`
 - `pixelboy.<id>.topp` – topp 3 per spel: `{ namn, poang, ... }`
@@ -54,7 +63,7 @@ Effekter för flytt, rotation, landning, rader, nivå, game over, studs, stenar,
 
 ## Tester
 Playwright på iPhone 14 (WebKit) och Pixel 7 (Chromium), sv-SE, Europe/Stockholm, service workers blockerade.
-`konsol.spec.js`, `motor.spec.js` (Tetris-regler), `tetris.spec.js`, `tegelkross-motor.spec.js`, `tegelkross.spec.js`.
+`konsol.spec.js`, `motor.spec.js` (Tetris-regler), `tetris.spec.js`, `tegelkross-motor.spec.js`, `tegelkross.spec.js`, `stjarnjakt-motor.spec.js`, `stjarnjakt.spec.js`.
 CI: push till `main` → tester → app + rapport (`/rapport/`) till GitHub Pages. Röd commit om test faller.
 
 ## Beslut
@@ -65,5 +74,5 @@ CI: push till `main` → tester → app + rapport (`/rapport/`) till GitHub Page
 
 ## Kvar att göra
 - Egen testrapport i konsolens färger med trend och skärmdumpar
-- Fler kassetter (t.ex. rymdskjutare)
+- Fler kassetter
 - Inmatningsanimation när en kassett startar
