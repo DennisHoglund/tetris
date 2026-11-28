@@ -1,11 +1,16 @@
 // Service worker: appfiler nätet först (så telefonen inte fastnar på gammal version), cache som reserv offline.
-const VERSION = 'tetris-v1';
+const VERSION = 'pixelboy-v2';
 const FILER = [
   './',
   'index.html',
   'styles.css',
-  'tetris.js',
-  'app.js',
+  'ljud.js',
+  'musik.js',
+  'konsol.js',
+  'kassetter/tetris/motor.js',
+  'kassetter/tetris/kassett.js',
+  'kassetter/tegelkross/motor.js',
+  'kassetter/tegelkross/kassett.js',
   'manifest.webmanifest',
   'fonts/press-start-2p.woff2',
   'icons/icon-180.png',

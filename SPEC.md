@@ -1,54 +1,69 @@
-# Tetris – spec
+# Pixelboy – spec
 
 ## Syfte
-Klassiskt Tetris (NES/Game Boy-känsla) som PWA för iPhone. Spelas offline från hemskärmen.
+En egen fickkonsol i Game Boy-stil som PWA för iPhone. Konsolen laddar spel (kassetter). Spelas offline från hemskärmen.
 
 ## Stack
 Ren HTML/CSS/JS utan byggsteg. Moduler som IIFE på `window`.
-- `tetris.js` – spelmotorn (`window.Tetris`), ren logik utan DOM, 60 tick/s.
-- `app.js` – rendering (canvas), kontroller, skärmar, localStorage.
+- `konsol.js` – skalet (`window.Pixelboy`): LCD-canvas, kontroller, spelloop 60 tick/s, uppstart, kassettmeny, paus, paletter, topplistor, namninmatning.
+- `ljud.js` – ljudchip (`window.Ljud`) med Web Audio: två pulsvågor, triangel och brus. Inga ljudfiler.
+- `musik.js` – egna melodier (`window.Musik`).
+- `kassetter/<id>/motor.js` – spelregler utan DOM. `kassetter/<id>/kassett.js` – rendering och kontroller.
 - `sw.js` – service worker, nätet först med cache som reserv.
 - Typsnitt Press Start 2P (OFL) ligger lokalt i `fonts/`.
 
+## Kassettgränssnitt
+`Pixelboy.registrera({ id, namn, ikon(g, x, y, storlek, f), skapa(api) })`. `skapa` returnerar
+`{ starta, tick, rita(g, w, h), knapp(tangent, nere), peka(typ, x, y), spelar, pausad, lamna }`.
+`api` ger färger, ljud, musik, ritverktyg (`G`), `Namnruta`, topplista, `las`/`spara` (prefix per kassett), `pausa`, `tillMeny`.
+Tangenter: `upp ner vanster hoger a b start select`. SELECT tas alltid av konsolen.
+
+## Flöde
+1. Uppstart: PIXELBOY glider ner, sedan "TRYCK FÖR ATT STARTA". Trycket låser upp ljudet (krav i iOS) och spelar uppstartspling. Tryck under animationen hoppar fram.
+2. Kassettmeny: pilar väljer, A/START eller tryck startar. Senaste val sparas.
+3. Kassettens titelskärm. B går tillbaka till menyn.
+4. Paus: START i spel eller pausknappen. FORTSÄTT eller MENY. Pausar själv när appen hamnar i bakgrunden.
+
 ## Design
-Game Boy DMG: LCD `#9bbc0f`, mörk `#0f380f`, mellan `#306230`, ljus `#8bac0f`. Mörk konsol `#1c1f1a`, röda A/B-knappar.
-SELECT växlar till NES-färger (blått/vitt på svart). Valet sparas.
-Ikon: staplade bitar på grön LCD.
+LCD-paletter (SELECT byter, sparas): GRÖN `#9bbc0f/#8bac0f/#306230/#0f380f`, GRÅ, NATT (blått/vitt på svart).
+Mörk konsol `#1c1f1a`, röda A/B, röd POWER-lampa. Ljudknapp och pausknapp uppe till höger.
 
-## Regler (som NES)
-- Plan 10×20. Sju bitar, NES-startlägen. NES-slump (slå om vid samma bit).
-- Rotation utan väggsparkar. I, S och Z har två lägen, O inget.
-- Gravitation: NTSC-tabellen (48 tick på nivå 0 … 1 tick från nivå 29).
-- Poäng: 40/100/300/1200 × (nivå+1). Mjukt fall +1 per rad, hårt fall +2 per rad.
-- Nivåhöjning: första vid `min(start×10+10, max(100, start×10−50))` rader, sedan var 10:e.
-- DAS: 16 tick innan upprepning, sedan var 6:e.
-- Fulla rader blinkar 20 tick innan de försvinner.
+## Ljud
+Egna melodier: meny (C-dur, lugn), Tetris (a-moll, snabb), Tegelkross (D-dur). Ingen Korobeiniki och inget ryskt.
+Effekter för flytt, rotation, landning, rader, nivå, game over, studs, stenar, bonus, paus. Ljud av/på sparas.
 
-## Kontroller
-- Styrkors: ◀ ▶ flytta, ▼ mjukt fall, ▲ hårt fall (avsteg från NES, bra på mobil).
-- A roterar medurs, B moturs. START startar/pausar. SELECT byter färger.
-- Startskärm: pilar eller tryck väljer nivå 0–9.
-- Tangentbord: pilar, Mellanslag (hårt fall), X/Z (A/B), Enter (start), Shift (select).
-- Pausar automatiskt när appen hamnar i bakgrunden.
+## Tetris (regler som NES)
+- Plan 10×20, NES-startlägen och NES-slump. Rotation utan väggsparkar.
+- Gravitation enligt NTSC-tabellen. Poäng 40/100/300/1200 × (nivå+1), mjukt fall +1, hårt fall +2 per rad.
+- Nivåhöjning: första vid `min(start×10+10, max(100, start×10−50))` rader, sedan var 10:e. Ingen tidshöjning (Dennis vill ha originalet).
+- DAS 16/6 tick. ▲ = hårt fall (avsteg från NES).
+- Titel: nivå 0–9 med pilar eller tryck, topplista.
+
+## Tegelkross (egen Breakout)
+- Värld 180×260, 11 kolumner. Stenar: vit 10 p, rutig 20 p, hård (två träffar) 50 p, stål går inte sönder.
+- Fem banor som går runt med högre fart. Rensad bana +500.
+- Paddeln: pilar (B = snabbare) eller dra med fingret. A eller tryck skjuter iväg bollen.
+- Studsvinkel beror på var bollen träffar paddeln. Tre liv.
+- Bonusar (12 % per sten): L = längre paddel, S = långsammare boll, + = extra liv.
 
 ## Lagring (localStorage)
-- `tetris.niva` – vald startnivå
-- `tetris.palett` – `gameboy` | `nes`
-- `tetris.topp` – topp 3: `{ namn, poang, niva }`
+- `pixelboy.palett`, `pixelboy.ljud`, `pixelboy.vald`, `pixelboy.namn`
+- `pixelboy.<id>.topp` – topp 3 per spel: `{ namn, poang, ... }`
+- `pixelboy.tetris.niva`
+- Gamla `tetris.*` flyttas automatiskt.
 
 ## Tester
 Playwright på iPhone 14 (WebKit) och Pixel 7 (Chromium), sv-SE, Europe/Stockholm, service workers blockerade.
-- `tests/motor.spec.js` – poäng, rader, game over, rotation, gravitation, nivåer.
-- `tests/app.spec.js` – startskärm, nivåval, paus, DAS, rotation, tangentbord, topplista, färgbyte, layout.
+`konsol.spec.js`, `motor.spec.js` (Tetris-regler), `tetris.spec.js`, `tegelkross-motor.spec.js`, `tegelkross.spec.js`.
 CI: push till `main` → tester → app + rapport (`/rapport/`) till GitHub Pages. Röd commit om test faller.
 
 ## Beslut
-- Canvas för spelplanen, DOM för skärmar och knappar.
-- Inget Supabase – allt lokalt.
-- Ingen ljus/mörk-växling: konsolen är alltid mörk, SELECT byter LCD-palett i stället.
+- Allt ritas på en canvas (LCD). Kassetter är oberoende av DOM.
+- Namn matas in med pilarna som i arkadspel (inget tangentbord).
+- Inga Nintendo-figurer eller -namn. Dr. Mario-liknande spel valdes bort (för likt Tetris).
+- Repot heter fortfarande `tetris`.
 
 ## Kvar att göra
-- Ljud (Korobeiniki och effekter, Web Audio)
-- Egen testrapport i appens färger med trend och skärmdumpar
-- Statistik per bit, B-typ-läge (rensa 25 rader)
-- Vibration finns inte i iOS Safari – undersök alternativ
+- Egen testrapport i konsolens färger med trend och skärmdumpar
+- Fler kassetter (t.ex. rymdskjutare)
+- Inmatningsanimation när en kassett startar
